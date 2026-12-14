@@ -566,7 +566,7 @@ img { max-width: 100%; display: block; }
       <p style="color:var(--text-dim);font-size:0.82rem;margin:0 0 14px">
         Export complet de la liste filtrée avec toutes les colonnes BNETD.
       </p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
+           <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-success btn-sm" id="exportXlsFiltered">
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M21 15 v4 a2 2 0 0 1 -2 2 H5 a2 2 0 0 1 -2-2 v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
           Liste filtrée
@@ -574,6 +574,21 @@ img { max-width: 100%; display: block; }
         <button class="btn btn-success btn-sm" id="exportXlsAll">
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M21 15 v4 a2 2 0 0 1 -2 2 H5 a2 2 0 0 1 -2-2 v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
           Tout exporter
+        </button>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0">
+      <div class="card-title" style="margin-bottom:10px">Format BNETD (identique)</div>
+      <p style="color:var(--text-dim);font-size:0.82rem;margin:0 0 14px">
+        Génère le fichier exactement au format BNETD - UM (colonnes, formules, mise en forme).
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" id="exportBnetdFiltered">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M21 15 v4 a2 2 0 0 1 -2 2 H5 a2 2 0 0 1 -2-2 v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          Export BNETD (filtré)
+        </button>
+        <button class="btn btn-primary btn-sm" id="exportBnetdAll">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M21 15 v4 a2 2 0 0 1 -2 2 H5 a2 2 0 0 1 -2-2 v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          Export BNETD (tout)
         </button>
       </div>
     </div>
@@ -711,18 +726,30 @@ img { max-width: 100%; display: block; }
         <span class="ico"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
       </button>
     </div>
-    <div class="modal-body">
-      <div class="form-group">
-        <label class="form-label">Immatriculation <span class="req">*</span></label>
-        <input type="text" class="input" id="mImmat" style="text-transform:uppercase;font-family:var(--mono);font-weight:600" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Modèle <span class="req">*</span></label>
-        <input type="text" class="input" id="mModele" autocomplete="off">
+       <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Immatriculation <span class="req">*</span></label>
+          <input type="text" class="input" id="mImmat" style="text-transform:uppercase;font-family:var(--mono);font-weight:600" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Localité</label>
+          <input type="text" class="input" id="mLocalite" placeholder="Abidjan, Bouaké..." autocomplete="off">
+        </div>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">Date d'entrée <span class="req">*</span></label>
+          <label class="form-label">Marque <span class="req">*</span></label>
+          <input type="text" class="input" id="mMarque" placeholder="MG, HUNTER, KIA..." autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Modèle</label>
+          <input type="text" class="input" id="mModele" placeholder="T60, L200..." autocomplete="off">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date de réception <span class="req">*</span></label>
           <input type="datetime-local" class="input" id="mDateEntree">
         </div>
         <div class="form-group">
@@ -730,9 +757,37 @@ img { max-width: 100%; display: block; }
           <input type="datetime-local" class="input" id="mDateSortie">
         </div>
       </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date transmission devis</label>
+          <input type="text" class="input" id="mDateTransmissionDevis" placeholder="Date ou texte libre (ex: ?)" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="form-label">N° d'intervention</label>
+          <input type="text" class="input" id="mNumInterv" placeholder="Saisir librement" autocomplete="off">
+        </div>
+      </div>
       <div class="form-group">
-        <label class="form-label">N° d'intervention</label>
-        <input type="text" class="input" id="mNumInterv" placeholder="Saisir librement" autocomplete="off">
+        <label class="form-label">Nature des travaux</label>
+        <input type="text" class="input" id="mNatureTravaux" placeholder="Mécanique, Motoventilateur HS..." autocomplete="off">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Accord pour travaux reçu ?</label>
+          <select class="select" id="mAccordTravaux">
+            <option value="">—</option>
+            <option value="OUI">OUI</option>
+            <option value="NON">NON</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date réception accord</label>
+          <input type="datetime-local" class="input" id="mDateReceptionAccord">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date probable fin travaux</label>
+        <input type="datetime-local" class="input" id="mDateProbableFin">
       </div>
       <div class="form-group">
         <label class="checkbox-row">
@@ -741,7 +796,7 @@ img { max-width: 100%; display: block; }
         </label>
       </div>
       <div class="form-group">
-        <label class="form-label">Statut</label>
+        <label class="form-label">Statut (interne)</label>
         <select class="select" id="mStatut"></select>
       </div>
       <div class="form-group">
@@ -766,8 +821,8 @@ img { max-width: 100%; display: block; }
       </button>
     </div>
     <div class="modal-body">
-      <p style="color:var(--text-dim);font-size:0.82rem;margin:0 0 14px">
-        Colonnes reconnues : Immatriculation, Client, Marque, Modele, Référence de commande, Type de Maintenance, Date d'entrée, N° d'intervention, Fiche Fleet Manager.
+          <p style="color:var(--text-dim);font-size:0.82rem;margin:0 0 14px">
+        Colonnes reconnues (format BNETD) : ITEM, Date de reception, Marque, Immat, Localité, Date transmission devis, Nature des travaux, Accord pour Travaux reçu ?, Date de reception accord pour travaux, Date Probable fin Travaux, Commentaires.
       </p>
       <div class="form-group">
         <label class="form-label">Client cible</label>
@@ -918,6 +973,15 @@ function todayLocalInput() {
   const d = new Date();
   const pad = (n) => String(n).padStart(2, '0');
   return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+
+  function fmtDateBnetd(iso) {
+  if (!iso) return '';
+  const s = String(iso).trim();
+  if (!s) return '';
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return m[1] + '-' + m[2] + '-' + m[3] + ' 00:00:00';
+  return s;
 }
 
 function toast(msg, type = 'info', title = '') {
@@ -1175,8 +1239,7 @@ function applyFilters() {
 
   if (q) {
     list = list.filter((v) => {
-      const hay = [v.immat, v.modele, v.numeroIntervention, v.commentaires, v.referenceCommande, v.typeMaintenance].map((x) => normalizeImmat(x)).join(' ');
-      return hay.includes(q);
+    const hay = [v.immat, v.marque, v.modele, v.localite, v.numeroIntervention, v.commentaires, v.referenceCommande, v.typeMaintenance, v.natureTravaux].map((x) => normalizeImmat(x)).join(' ');
     });
   }
   if (f.statut) list = list.filter((v) => v.statut === f.statut);
@@ -1257,7 +1320,7 @@ function renderList() {
             ${alertBadge ? `<span class="badge ${alertBadge.cls}">${esc(alertBadge.label)}</span>` : ''}
           </div>
           <div class="veh-info">
-            <span>${esc(v.modele || 'Modèle non renseigné')}</span>
+           <span>${esc([v.marque, v.modele].filter(Boolean).join(' ') || 'Marque non renseignée')}${v.localite ? ' · ' + esc(v.localite) : ''}</span>
             <span>
               <span class="ico" style="width:12px;height:12px"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
               ${fmtDate(v.dateEntree)}
@@ -1353,30 +1416,72 @@ function showDetail(v) {
         <input type="text" class="input" id="dImmat" value="${esc(v.immat)}" style="text-transform:uppercase;font-family:var(--mono);font-weight:600">
       </div>
       <div class="form-group">
-        <label class="form-label">Modèle <span class="req">*</span></label>
+        <label class="form-label">Localité</label>
+        <input type="text" class="input" id="dLocalite" value="${esc(v.localite)}">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Marque <span class="req">*</span></label>
+        <input type="text" class="input" id="dMarque" value="${esc(v.marque)}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Modèle</label>
         <input type="text" class="input" id="dModele" value="${esc(v.modele)}">
       </div>
     </div>
 
     <div class="form-row">
       <div class="form-group">
-        <label class="form-label">Date d'entrée</label>
-        <input type="datetime-local" class="input" id="dDateEntree" value="${(v.dateEntree || '').slice(0, 16)}">
+        <label class="form-label">Date de réception</label>
+        <input type="datetime-local" class="input" id="dDateEntree" value="${(v.dateEntree || '').slice(0, 16).replace(' ', 'T')}">
       </div>
       <div class="form-group">
         <label class="form-label">Date de sortie</label>
-        <input type="datetime-local" class="input" id="dDateSortie" value="${(v.dateSortie || '').slice(0, 16)}">
+        <input type="datetime-local" class="input" id="dDateSortie" value="${(v.dateSortie || '').slice(0, 16).replace(' ', 'T')}">
       </div>
     </div>
 
     <div class="form-row">
       <div class="form-group">
-        <label class="form-label">N° d'intervention</label>
-        <input type="text" class="input" id="dNumInterv" value="${esc(v.numeroIntervention)}" placeholder="Saisir librement">
+        <label class="form-label">Date transmission devis</label>
+        <input type="text" class="input" id="dDateTransmissionDevis" value="${esc(v.dateTransmissionDevis)}" placeholder="Date ou texte libre">
       </div>
       <div class="form-group">
-        <label class="form-label">Statut</label>
+        <label class="form-label">N° d'intervention</label>
+        <input type="text" class="input" id="dNumInterv" value="${esc(v.numeroIntervention)}">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Nature des travaux</label>
+      <input type="text" class="input" id="dNatureTravaux" value="${esc(v.natureTravaux)}">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Accord pour travaux reçu ?</label>
+        <select class="select" id="dAccordTravaux">
+          <option value="" ${!v.accordTravaux ? 'selected' : ''}>—</option>
+          <option value="OUI" ${v.accordTravaux === 'OUI' ? 'selected' : ''}>OUI</option>
+          <option value="NON" ${v.accordTravaux === 'NON' ? 'selected' : ''}>NON</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Statut (interne)</label>
         <select class="select" id="dStatut">${statusOpts.map((s) => `<option ${s === currentStatus ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Date réception accord</label>
+        <input type="datetime-local" class="input" id="dDateReceptionAccord" value="${(v.dateReceptionAccord || '').slice(0, 16).replace(' ', 'T')}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date probable fin travaux</label>
+        <input type="datetime-local" class="input" id="dDateProbableFin" value="${(v.dateProbableFin || '').slice(0, 16).replace(' ', 'T')}">
       </div>
     </div>
 
@@ -1387,20 +1492,9 @@ function showDetail(v) {
       </label>
     </div>
 
-    <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">Référence commande</label>
-        <input type="text" class="input" id="dRefCommande" value="${esc(v.referenceCommande)}">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Type de Maintenance</label>
-        <input type="text" class="input" id="dTypeMaintenance" value="${esc(v.typeMaintenance)}">
-      </div>
-    </div>
-
     <div class="form-group">
       <label class="form-label">Commentaires</label>
-      <textarea class="textarea" id="dCommentaires" rows="3" placeholder="Notes, observations...">${esc(v.commentaires)}</textarea>
+      <textarea class="textarea" id="dCommentaires" rows="3">${esc(v.commentaires)}</textarea>
     </div>
 
     <div class="photo-zone">
@@ -1430,7 +1524,6 @@ function showDetail(v) {
     </div>
   `;
 
-  // Événements détail
   $('#dSave').addEventListener('click', () => saveDetail(v.id));
   $('#dDelete').addEventListener('click', () => deleteVehicle(v.id));
 
@@ -1559,10 +1652,17 @@ function renderStatusSelects() {
 function openNewVehModal() {
   $('#modalVehTitle').textContent = 'Nouveau véhicule';
   $('#mImmat').value = '';
+  $('#mMarque').value = '';
   $('#mModele').value = '';
+  $('#mLocalite').value = '';
   $('#mDateEntree').value = todayLocalInput();
   $('#mDateSortie').value = '';
+  $('#mDateTransmissionDevis').value = '';
   $('#mNumInterv').value = '';
+  $('#mNatureTravaux').value = '';
+  $('#mAccordTravaux').value = '';
+  $('#mDateReceptionAccord').value = '';
+  $('#mDateProbableFin').value = '';
   $('#mFicheFM').checked = false;
   $('#mCommentaires').value = '';
   renderStatusSelects();
@@ -1574,27 +1674,33 @@ $('#btnNewVeh').addEventListener('click', openNewVehModal);
 
 $('#vehSave').addEventListener('click', async () => {
   const immat = normalizeImmat($('#mImmat').value);
-  const modele = $('#mModele').value.trim();
+  const marque = $('#mMarque').value.trim();
   if (!immat) { toast('Immatriculation obligatoire', 'warning'); return; }
-  if (!modele) { toast('Modèle obligatoire', 'warning'); return; }
+  if (!marque) { toast('Marque obligatoire', 'warning'); return; }
 
   const dateEntree = $('#mDateEntree').value;
-  if (!dateEntree) { toast('Date d\'entrée obligatoire', 'warning'); return; }
+  if (!dateEntree) { toast('Date de réception obligatoire', 'warning'); return; }
 
-  // Détection doublon
   const dup = state.vehicules.find((v) => normalizeImmat(v.immat) === immat && v.client === state.currentClient && (v.dateEntree || '').slice(0, 10) === dateEntree.slice(0, 10));
   if (dup) {
-    const ok = await confirmDialog('Doublon détecté', 'Un véhicule <strong>' + esc(immat) + '</strong> existe déjà avec la même date d\'entrée.<br><br>Créer quand même ?', false);
+    const ok = await confirmDialog('Doublon détecté', 'Un véhicule <strong>' + esc(immat) + '</strong> existe déjà avec la même date de réception.<br><br>Créer quand même ?', false);
     if (!ok) return;
   }
 
   const data = {
     client: state.currentClient,
     immat,
-    modele,
+    marque,
+    modele: $('#mModele').value.trim(),
+    localite: $('#mLocalite').value.trim(),
     dateEntree: dateEntree.replace('T', ' ') + ':00',
     dateSortie: $('#mDateSortie').value ? $('#mDateSortie').value.replace('T', ' ') + ':00' : '',
+    dateTransmissionDevis: $('#mDateTransmissionDevis').value.trim(),
     numeroIntervention: $('#mNumInterv').value.trim(),
+    natureTravaux: $('#mNatureTravaux').value.trim(),
+    accordTravaux: $('#mAccordTravaux').value,
+    dateReceptionAccord: $('#mDateReceptionAccord').value ? $('#mDateReceptionAccord').value.replace('T', ' ') + ':00' : '',
+    dateProbableFin: $('#mDateProbableFin').value ? $('#mDateProbableFin').value.replace('T', ' ') + ':00' : '',
     ficheFM: $('#mFicheFM').checked,
     statut: $('#mStatut').value,
     commentaires: $('#mCommentaires').value.trim(),
@@ -1623,41 +1729,54 @@ async function saveDetail(id) {
   const v = state.vehicules.find((x) => x.id === id);
   if (!v) return;
   const immat = normalizeImmat($('#dImmat').value);
-  const modele = $('#dModele').value.trim();
+  const marque = $('#dMarque').value.trim();
   if (!immat) { toast('Immatriculation obligatoire', 'warning'); return; }
-  if (!modele) { toast('Modèle obligatoire', 'warning'); return; }
+  if (!marque) { toast('Marque obligatoire', 'warning'); return; }
 
   const old = {
-    immat: v.immat, modele: v.modele, dateEntree: v.dateEntree, dateSortie: v.dateSortie,
-    numeroIntervention: v.numeroIntervention, ficheFM: v.ficheFM, statut: v.statut,
-    commentaires: v.commentaires, referenceCommande: v.referenceCommande, typeMaintenance: v.typeMaintenance
+    immat: v.immat, marque: v.marque, modele: v.modele, localite: v.localite,
+    dateEntree: v.dateEntree, dateSortie: v.dateSortie,
+    dateTransmissionDevis: v.dateTransmissionDevis, numeroIntervention: v.numeroIntervention,
+    natureTravaux: v.natureTravaux, accordTravaux: v.accordTravaux,
+    dateReceptionAccord: v.dateReceptionAccord, dateProbableFin: v.dateProbableFin,
+    ficheFM: v.ficheFM, statut: v.statut, commentaires: v.commentaires
   };
 
   const data = {
     immat,
-    modele,
+    marque,
+    modele: $('#dModele').value.trim(),
+    localite: $('#dLocalite').value.trim(),
     dateEntree: $('#dDateEntree').value ? $('#dDateEntree').value.replace('T', ' ') + ':00' : v.dateEntree,
     dateSortie: $('#dDateSortie').value ? $('#dDateSortie').value.replace('T', ' ') + ':00' : '',
+    dateTransmissionDevis: $('#dDateTransmissionDevis').value.trim(),
     numeroIntervention: $('#dNumInterv').value.trim(),
+    natureTravaux: $('#dNatureTravaux').value.trim(),
+    accordTravaux: $('#dAccordTravaux').value,
+    dateReceptionAccord: $('#dDateReceptionAccord').value ? $('#dDateReceptionAccord').value.replace('T', ' ') + ':00' : '',
+    dateProbableFin: $('#dDateProbableFin').value ? $('#dDateProbableFin').value.replace('T', ' ') + ':00' : '',
     ficheFM: $('#dFicheFM').checked,
     statut: $('#dStatut').value,
     commentaires: $('#dCommentaires').value.trim(),
-    referenceCommande: $('#dRefCommande').value.trim(),
-    typeMaintenance: $('#dTypeMaintenance').value.trim(),
     updatedAt: nowIso()
   };
 
   const changes = [];
   if (old.immat !== data.immat) changes.push('Immat : ' + old.immat + ' → ' + data.immat);
-  if (old.modele !== data.modele) changes.push('Modèle : ' + old.modele + ' → ' + data.modele);
-  if ((old.dateEntree || '').slice(0, 16) !== (data.dateEntree || '').slice(0, 16)) changes.push('Entrée : ' + fmtDateTime(old.dateEntree) + ' → ' + fmtDateTime(data.dateEntree));
+  if (old.marque !== data.marque) changes.push('Marque : ' + (old.marque || '—') + ' → ' + data.marque);
+  if (old.modele !== data.modele) changes.push('Modèle : ' + (old.modele || '—') + ' → ' + data.modele);
+  if (old.localite !== data.localite) changes.push('Localité : ' + (old.localite || '—') + ' → ' + data.localite);
+  if ((old.dateEntree || '').slice(0, 16) !== (data.dateEntree || '').slice(0, 16)) changes.push('Réception : ' + fmtDateTime(old.dateEntree) + ' → ' + fmtDateTime(data.dateEntree));
   if ((old.dateSortie || '').slice(0, 16) !== (data.dateSortie || '').slice(0, 16)) changes.push('Sortie : ' + (fmtDateTime(old.dateSortie) || '—') + ' → ' + (fmtDateTime(data.dateSortie) || '—'));
-  if (old.numeroIntervention !== data.numeroIntervention) changes.push('N° intervention : ' + (old.numeroIntervention || '—') + ' → ' + (data.numeroIntervention || '—'));
+  if (old.dateTransmissionDevis !== data.dateTransmissionDevis) changes.push('Devis : ' + (old.dateTransmissionDevis || '—') + ' → ' + (data.dateTransmissionDevis || '—'));
+  if (old.numeroIntervention !== data.numeroIntervention) changes.push('N° intervention modifié');
+  if (old.natureTravaux !== data.natureTravaux) changes.push('Nature travaux modifiée');
+  if (old.accordTravaux !== data.accordTravaux) changes.push('Accord : ' + (old.accordTravaux || '—') + ' → ' + (data.accordTravaux || '—'));
+  if ((old.dateReceptionAccord || '').slice(0, 16) !== (data.dateReceptionAccord || '').slice(0, 16)) changes.push('Date accord modifiée');
+  if ((old.dateProbableFin || '').slice(0, 16) !== (data.dateProbableFin || '').slice(0, 16)) changes.push('Date fin probable modifiée');
   if (old.ficheFM !== data.ficheFM) changes.push('Fiche FM : ' + (old.ficheFM ? 'OUI' : 'NON') + ' → ' + (data.ficheFM ? 'OUI' : 'NON'));
   if (old.statut !== data.statut) changes.push('Statut : ' + old.statut + ' → ' + data.statut);
   if (old.commentaires !== data.commentaires) changes.push('Commentaires modifiés');
-  if (old.referenceCommande !== data.referenceCommande) changes.push('Réf. commande modifiée');
-  if (old.typeMaintenance !== data.typeMaintenance) changes.push('Type maintenance modifié');
 
   if (changes.length) {
     const history = [...(v.history || [])];
@@ -2019,7 +2138,22 @@ $('#importRun').addEventListener('click', async () => {
     const buf = await file.arrayBuffer();
     const wb = XLSX.read(buf, { type: 'array', cellDates: true, cellNF: true, raw: false });
     const sheet = wb.Sheets[wb.SheetNames[0]];
-    const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+
+    // ---- Détection automatique de la ligne d'en-tête (BNETD = ligne 7) ----
+    // On lit tout en tableau pour trouver la ligne qui contient "Immat" + "Date de reception"
+    const rawRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+    let headerRowIdx = -1;
+    for (let i = 0; i < Math.min(rawRows.length, 20); i++) {
+      const cells = rawRows[i].map((c) => String(c || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, ''));
+      if (cells.includes('immat') && cells.some((x) => x.includes('datedereception'))) {
+        headerRowIdx = i;
+        break;
+      }
+    }
+    const rows = XLSX.utils.sheet_to_json(sheet, {
+      defval: '',
+      range: headerRowIdx >= 0 ? headerRowIdx : 0
+    });
     if (!rows.length) { hideLoading(); toast('Fichier vide', 'warning'); return; }
 
     const getCol = (row, keywords) => {
@@ -2055,34 +2189,53 @@ $('#importRun').addEventListener('click', async () => {
     const existingKeys = new Set(state.vehicules.map((v) => normalizeImmat(v.immat) + '|' + (v.dateEntree || '').slice(0, 10)));
 
     rows.forEach((row) => {
-      const immat = normalizeImmat(String(getCol(row, ['immatriculation', 'immat', 'plaque']) || ''));
+      const immat = normalizeImmat(String(getCol(row, ['immat', 'immatriculation', 'plaque']) || ''));
       if (!immat) { ignored++; return; }
-      const dateEntreeRaw = getCol(row, ['dateentree', 'dateentree', 'datecreation', 'datecreation', 'entree']);
+
+      const dateEntreeRaw = getCol(row, ['datedereception', 'datedereception', 'dateentree', 'datecreation', 'entree']);
       const dateEntree = parseDate(dateEntreeRaw) || nowIso().slice(0, 19).replace('T', ' ');
       const key = immat + '|' + dateEntree.slice(0, 10);
       if (existingKeys.has(key)) { ignored++; return; }
+
+      // ---- Champs BNETD ----
       const marque = String(getCol(row, ['marque']) || '').trim();
       const modele = String(getCol(row, ['modele', 'model']) || '').trim();
-      const fullModele = (marque && !modele.toLowerCase().includes(marque.toLowerCase())) ? (marque + ' ' + modele).trim() : modele;
+      const localite = String(getCol(row, ['localite']) || '').trim();
+      const dateTransmissionDevis = String(getCol(row, ['datetransmissiondevis', 'datetransmissiondevis']) || '').trim();
+      const natureTravaux = String(getCol(row, ['naturedestravaux', 'naturetravaux']) || '').trim();
+      const accordTravauxRaw = String(getCol(row, ['accordpourTravauxrecu', 'accordtravaux', 'accordpourtravaux']) || '').trim().toUpperCase();
+      const accordTravaux = ['OUI', 'NON'].includes(accordTravauxRaw) ? accordTravauxRaw : '';
+      const dateReceptionAccord = parseDate(getCol(row, ['datedereceptionaccord', 'datereceptionaccord', 'datedereceptionaccordpourtravaux'])) || '';
+      const dateProbableFin = parseDate(getCol(row, ['dateprobablefin', 'dateprobablefintravaux'])) || '';
+      const commentaires = String(getCol(row, ['commentaires', 'commentaire']) || '').trim();
 
+      // ---- Champs internes (anciens) ----
       const fmRaw = String(getCol(row, ['fichefleetmanager', 'fichefm', 'fleetmanager']) || '').toLowerCase().trim();
       const hasFM = ['oui', 'yes', 'x', '1', 'true', 'vrai', 'recue', 'recu'].includes(fmRaw);
+      const fullModele = (marque && modele && !modele.toLowerCase().includes(marque.toLowerCase())) ? (marque + ' ' + modele).trim() : modele;
 
       parsed.push({
         client,
         immat,
+        marque,
         modele: fullModele,
+        localite,
         dateEntree,
         dateSortie: parseDate(getCol(row, ['datesortie', 'datelivraison'])) || '',
+        dateTransmissionDevis,
         numeroIntervention: String(getCol(row, ['numerointervention', 'nintervention', 'intervention']) || '').trim(),
+        natureTravaux,
+        accordTravaux,
+        dateReceptionAccord,
+        dateProbableFin,
         ficheFM: hasFM,
         statut: 'En attente',
-        commentaires: '',
+        commentaires,
         referenceCommande: String(getCol(row, ['referencecommande', 'refcommande', 'reference']) || '').trim(),
         typeMaintenance: String(getCol(row, ['typemaintenance', 'typemaint', 'maintenance']) || '').trim(),
         photosReception: [],
         photosLivraison: [],
-        history: [{ date: nowIso(), action: 'Importé depuis Excel' }],
+        history: [{ date: nowIso(), action: 'Importé depuis Excel BNETD' }],
         createdAt: nowIso(),
         updatedAt: nowIso()
       });
@@ -2119,7 +2272,6 @@ $('#importRun').addEventListener('click', async () => {
     toast('Erreur : ' + e.message, 'error');
   }
 });
-
 function vehToRow(v) {
   return {
     'Immatriculation': v.immat || '',
@@ -2455,6 +2607,137 @@ document.addEventListener('keydown', (e) => {
     $('#searchInput').focus();
   }
 });
+/* ============================================================
+   EXPORT BNETD (format identique - UM)
+   ============================================================ */
+function exportBnetdXlsx(list, filenameSuffix) {
+  if (!window.XLSX) { toast('Librairie XLSX non chargée', 'error'); return; }
+  if (!list.length) { toast('Aucun véhicule à exporter', 'warning'); return; }
+
+  showLoading('Génération du fichier BNETD...');
+
+  const aoa = [];
+  // Ligne 1 : vide
+  aoa.push([]);
+  // Ligne 2 : TODAY() en C2 (index 2)
+  aoa.push(['', '', { f: 'TODAY()' }]);
+  // Ligne 3 : vide
+  aoa.push([]);
+  // Ligne 4 : Titre en D4
+  aoa.push(['', '', '', 'VEHICULES BNETD IMMOBILISES - UM']);
+  // Lignes 5-6 : vides
+  aoa.push([]);
+  aoa.push([]);
+  // Ligne 7 : en-têtes (A et J vides)
+  const headers = [
+    '',                       // A
+    'ITEM',
+    'Date de reception',
+    'Marque',
+    'Immat',
+    'Localité',
+    'Date transmission\ndevi',
+    'Nature des travaux',
+    'Accord pour \nTravaux reçu?',
+    '',                       // J
+    'Date de reception accord \npour travaux',
+    'Date Probable fin\nTravaux',
+    'Commentaires',
+    "Delais\n d'immobilisation"
+  ];
+  aoa.push(headers);
+
+  // Données : première ligne = ligne 8 (index 7 dans aoa)
+  list.forEach((v, i) => {
+    const rowIdx = 8 + i; // ligne Excel réelle
+    const marqueModele = [v.marque, v.modele].filter(Boolean).join(' ').trim();
+    aoa.push([
+      '',                                          // A
+      i + 1,                                       // B : ITEM
+      fmtDateBnetd(v.dateEntree),                  // C
+      marqueModele,                                // D
+      v.immat || '',                               // E
+      v.localite || '',                            // F
+      v.dateTransmissionDevis || '',               // G (texte libre)
+      v.natureTravaux || '',                       // H
+      v.accordTravaux || '',                       // I (OUI/NON/vide)
+      '',                                          // J
+      fmtDateBnetd(v.dateReceptionAccord),         // K
+      fmtDateBnetd(v.dateProbableFin),             // L
+      v.commentaires || '',                        // M
+      { f: '+$C$2-C' + rowIdx }                    // N : formule
+    ]);
+  });
+
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+
+  // Largeurs de colonnes
+  ws['!cols'] = [
+    { wch: 3 },    // A
+    { wch: 6 },    // B
+    { wch: 18 },   // C
+    { wch: 14 },   // D
+    { wch: 14 },   // E
+    { wch: 11 },   // F
+    { wch: 16 },   // G
+    { wch: 22 },   // H
+    { wch: 14 },   // I
+    { wch: 3 },    // J
+    { wch: 20 },   // K
+    { wch: 16 },   // L
+    { wch: 40 },   // M
+    { wch: 14 }    // N
+  ];
+
+  // Fusion pour le titre D4 (sur plusieurs colonnes)
+  ws['!merges'] = [
+    { s: { r: 3, c: 3 }, e: { r: 3, c: 12 } } // D4:M4
+  ];
+
+  // Styles basiques (gras sur en-têtes ligne 7 + titre)
+  const headerRow = 6; // index 0-based ligne 7
+  const titleCell = XLSX.utils.encode_cell({ r: 3, c: 3 }); // D4
+  if (ws[titleCell]) ws[titleCell].s = { font: { bold: true, sz: 14 } };
+
+  for (let c = 1; c <= 13; c++) { // B..N (col 1 à 13)
+    const ref = XLSX.utils.encode_cell({ r: headerRow, c });
+    if (ws[ref]) ws[ref].s = { font: { bold: true }, alignment: { wrapText: true, vertical: 'center', horizontal: 'center' } };
+  }
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Veh UM');
+
+  const dt = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const stamp = dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate()) + '_' + pad(dt.getHours()) + pad(dt.getMinutes());
+  const fname = 'Suivi_vehicules_BNETD_UM_' + (filenameSuffix ? filenameSuffix + '_' : '') + stamp + '.xlsx';
+
+  try {
+    XLSX.writeFile(wb, fname, { cellStyles: true, bookSST: false });
+    hideLoading();
+    toast('Export BNETD généré (' + list.length + ' ligne' + (list.length > 1 ? 's' : '') + ')', 'success');
+  } catch (e) {
+    hideLoading();
+    console.error('[exportBnetdXlsx]', e);
+    toast('Erreur export : ' + e.message, 'error');
+  }
+}
+
+  $('#exportBnetdFiltered').addEventListener('click', () => {
+  exportBnetdXlsx(state.filtered, 'filtre');
+});
+$('#exportBnetdAll').addEventListener('click', () => {
+  exportBnetdXlsx(clientVehicules(), 'complet');
+});
+
+  function _findHeaderRow(rows) {
+  for (let i = 0; i < Math.min(rows.length, 20); i++) {
+    const r = rows[i].map((c) => _normHeader(c));
+    if (r.includes('immat') && r.some((x) => x.includes('date de reception'))) return i;
+  }
+  return -1;
+}
+  
 </script>
 </body>
 </html>
